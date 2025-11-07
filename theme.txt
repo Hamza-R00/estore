@@ -1,0 +1,1 @@
+Theme color is black. use its shades (black, gray) for it

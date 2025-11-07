@@ -1,0 +1,24 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "@playwright/mcp@latest"
+      ]
+    },
+    
+    "chrome-devtools": {
+      "command": "npx",
+      "args": ["-y", "chrome-devtools-mcp@latest"]
+    },
+
+    "svelte": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "@sveltejs/mcp"
+      ],
+      "env": {}
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "recommendations": [
+    // Essential
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "bradlc.vscode-tailwindcss",
+    "ms-playwright.playwright",
+
+    // TypeScript & React
+    "usernamehw.errorlens",
+    "dsznajder.es7-react-js-snippets",
+    "styled-components.vscode-styled-components",
+
+    // Git
+    "eamodio.gitlens",
+    "github.vscode-pull-request-github",
+
+    // Database & API
+    "supabase.supabase-vscode",
+    "humao.rest-client",
+
+    // Productivity
+    "christian-kohler.path-intellisense",
+    "visualstudioexptteam.vscodeintellicode",
+    "formulahendry.auto-rename-tag",
+    "steoates.autoimport",
+
+    // Debugging & Testing
+    "sentry.sentry-vscode",
+    "spotlightjs.spotlight-vscode",
+
+    // UI/UX
+    "pkief.material-icon-theme",
+    "gruntfuggly.todo-tree",
+
+    // Monorepo
+    "nrwl.angular-console",
+
+    // Markdown
+    "yzhang.markdown-all-in-one",
+
+    // Code Quality
+    "streetsidesoftware.code-spell-checker",
+    "wayou.vscode-todo-highlight"
+  ],
+  "unwantedRecommendations": []
+}

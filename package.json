@@ -1,0 +1,37 @@
+{
+  "name": "estore",
+  "version": "1.0.0",
+  "description": "AI-Powered E-Commerce Platform",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
+    "clean": "turbo run clean && rm -rf node_modules"
+  },
+  "devDependencies": {
+    "@supabase/supabase-js": "^2.79.0",
+    "eslint": "^8.54.0",
+    "prettier": "^3.1.0",
+    "prettier-plugin-tailwindcss": "^0.7.1",
+    "turbo": "latest",
+    "typescript": "^5.3.2"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "packageManager": "npm@9.8.1",
+  "dependencies": {
+    "date-fns": "^4.1.0",
+    "lucide-react": "^0.552.0",
+    "recharts": "^3.3.0",
+    "resend": "^6.4.1",
+    "web-push": "^3.6.7"
+  }
+}
