@@ -46,6 +46,8 @@ export default function CheckoutPage() {
           body: JSON.stringify({
             items: items.map(item => ({
               productId: item.productId,
+              name: item.name,
+              price: item.price,
               quantity: item.quantity,
               size: item.size,
               color: item.color,

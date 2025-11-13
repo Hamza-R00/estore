@@ -228,7 +228,11 @@ export const useCartStore = create<CartState>()(
       },
 
       getTotalPrice: () => {
-        return get().items.reduce((total, item) => total + item.price * item.quantity, 0)
+        return get().items.reduce((total, item) => {
+          // Validate price before calculating
+          const price = typeof item.price === 'number' && !isNaN(item.price) ? item.price : 0
+          return total + price * item.quantity
+        }, 0)
       },
 
       getItem: (id) => {
@@ -239,6 +243,23 @@ export const useCartStore = create<CartState>()(
       name: 'cart-storage',
       storage: createJSONStorage(() => localStorage),
       partialize: (state) => ({ items: state.items }),
+      onRehydrateStorage: () => (state) => {
+        // Validate and clean up cart items after rehydration
+        if (state && state.items) {
+          state.items = state.items.filter((item) => {
+            // Remove items with invalid prices
+            const hasValidPrice = typeof item.price === 'number' && !isNaN(item.price) && item.price > 0
+            const hasValidQuantity = typeof item.quantity === 'number' && item.quantity > 0
+            const hasValidData = item.productId && item.name
+
+            if (!hasValidPrice || !hasValidQuantity || !hasValidData) {
+              console.warn('Removing invalid cart item:', item)
+              return false
+            }
+            return true
+          })
+        }
+      },
     }
   )
 )

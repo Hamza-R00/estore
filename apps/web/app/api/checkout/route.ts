@@ -18,7 +18,8 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    const { items, shippingAddress, billingAddress } = await request.json()
+    const body = await request.json()
+    const { items, shippingAddress, billingAddress } = body
 
     if (!items || items.length === 0) {
       return NextResponse.json(
@@ -27,11 +28,41 @@ export async function POST(request: NextRequest) {
       )
     }
 
+    // Validate items have valid prices
+    for (const item of items) {
+      if (!item.price || typeof item.price !== 'number' || isNaN(item.price)) {
+        console.error('Invalid item price:', item)
+        return NextResponse.json(
+          { error: `Invalid price for item: ${item.name || item.productId}` },
+          { status: 400 }
+        )
+      }
+      if (!item.quantity || typeof item.quantity !== 'number' || item.quantity <= 0) {
+        console.error('Invalid item quantity:', item)
+        return NextResponse.json(
+          { error: `Invalid quantity for item: ${item.name || item.productId}` },
+          { status: 400 }
+        )
+      }
+    }
+
     // Calculate totals
-    const subtotal = items.reduce((sum: number, item: any) => sum + (item.price * item.quantity), 0)
+    const subtotal = items.reduce((sum: number, item: any) => {
+      const itemTotal = (item.price || 0) * (item.quantity || 0)
+      return sum + itemTotal
+    }, 0)
     const shipping = subtotal >= 100 ? 0 : 10
     const tax = subtotal * 0.08
     const total = subtotal + shipping + tax
+
+    // Validate totals
+    if (isNaN(total) || total <= 0 || !isFinite(total)) {
+      console.error('Invalid total calculated:', { subtotal, shipping, tax, total, items })
+      return NextResponse.json(
+        { error: 'Invalid order total calculated' },
+        { status: 400 }
+      )
+    }
 
     // Create Stripe Payment Intent
     const paymentIntent = await stripe.paymentIntents.create({
@@ -46,7 +77,19 @@ export async function POST(request: NextRequest) {
     // Generate order number
     const orderNumber = `ORD-${Date.now()}-${Math.random().toString(36).substr(2, 9).toUpperCase()}`
 
-    // Create order in database
+    // Create order in database with default addresses if not provided
+    const defaultAddress = {
+      firstName: '',
+      lastName: '',
+      email: user.email || '',
+      phone: '',
+      address: '',
+      city: '',
+      state: '',
+      zipCode: '',
+      country: '',
+    }
+
     const { data: order, error: orderError } = await supabase
       .from('orders')
       .insert({
@@ -59,12 +102,12 @@ export async function POST(request: NextRequest) {
         shipping,
         discount: 0,
         total_amount: total,
-        shipping_address: shippingAddress,
-        billing_address: billingAddress,
+        shipping_address: shippingAddress || defaultAddress,
+        billing_address: billingAddress || defaultAddress,
         payment_method: 'card',
         stripe_payment_intent_id: paymentIntent.id,
-        customer_email: user.email || shippingAddress.email,
-        customer_phone: shippingAddress.phone || '',
+        customer_email: user.email || shippingAddress?.email || '',
+        customer_phone: shippingAddress?.phone || '',
       })
       .select()
       .single()

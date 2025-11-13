@@ -60,7 +60,13 @@
       "Bash(tasklist:*)",
       "Bash(rm:*)",
       "Bash(nul)",
-      "mcp__playwright__browser_wait_for"
+      "mcp__playwright__browser_wait_for",
+      "Bash(rd /s /q .next 2)",
+      "Bash(timeout 10 bash:*)",
+      "mcp__chrome-devtools__fill",
+      "mcp__chrome-devtools__get_console_message",
+      "Bash(node -e:*)",
+      "Bash(timeout 15 bash -c \"echo ''Waiting for server...''\" 2)"
     ],
     "deny": [],
     "ask": []

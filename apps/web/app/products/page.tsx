@@ -14,10 +14,13 @@ interface Product {
   name: string
   price: number
   sale_price?: number
+  stock_quantity: number
   categories: { name: string }
   sizes?: string[]
   colors?: string[]
   images: string[]
+  description?: string
+  is_featured?: boolean
   is_active: boolean
   created_at: string
 }
@@ -136,7 +139,7 @@ export default function ProductsPage() {
       name: product.name,
       price: product.sale_price || product.price,
       image: product.images?.[0] || '',
-      maxQuantity: 99, // Default max quantity
+      maxQuantity: product.stock_quantity || 99,
     })
 
     setCartOpen(true)
