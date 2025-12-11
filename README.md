@@ -1,4 +1,4 @@
-# E-Store - AI-Powered E-Commerce Platform
+# Cloth House E-Commerce Platform
 
 A modern, full-stack e-commerce platform built with Next.js 14, Supabase, and AI integrations. This project demonstrates production-ready architecture with comprehensive features including AI-powered recommendations, size guides, customer service automation, and real-time engagement features.
 
